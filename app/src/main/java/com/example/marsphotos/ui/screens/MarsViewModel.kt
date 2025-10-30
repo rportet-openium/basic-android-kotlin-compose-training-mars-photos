@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.marsphotos.network.MarsApi
+import com.example.marsphotos.network.MarsPhoto
 import com.example.marsphotos.repository.MarsPhotosRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -28,7 +29,7 @@ import java.io.IOException
 import javax.inject.Inject
 
 sealed interface MarsUiState {
-    data class Success(val photos: String) : MarsUiState
+    data class Success(val photos: MarsPhoto) : MarsUiState
     object Error : MarsUiState
     object Loading : MarsUiState
 }
@@ -59,7 +60,8 @@ class MarsViewModel @Inject constructor(
                 // val listResult = marsPhotosRepository.getMarsPhotos()
                 val result = marsPhotosRepository.getMarsPhotos()[0]
                 // MarsUiState.Success("Success: ${listResult.size} Mars photos retrieved")
-                MarsUiState.Success("First Mars image URL: ${result.imgSrc}")
+                // MarsUiState.Success("First Mars image URL: ${result.imgSrc}")
+                MarsUiState.Success(marsPhotosRepository.getMarsPhotos()[0])
             } catch (e: IOException) {
                 MarsUiState.Error
             }
